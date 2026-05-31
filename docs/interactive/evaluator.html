@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 学习助手设计评估系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn:hover, .tab-btn.active {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: #1a1a2e;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+        
+        .section {
+            display: none;
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .score-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #00d9ff;
+        }
+        
+        .score-card h3 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .score-badge {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: #1a1a2e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .score-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.2);
+            outline: none;
+            -webkit-appearance: none;
+            margin: 15px 0;
+        }
+        
+        .score-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            cursor: pointer;
+        }
+        
+        .score-value {
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+        }
+        
+        .total-score {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(0,217,255,0.2), rgba(0,255,136,0.2));
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+        
+        .total-score h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .total-score .score {
+            font-size: 4em;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .grade {
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .grade-A { background: linear-gradient(135deg, #00ff88, #00d9ff); color: #1a1a2e; }
+        .grade-Bp { background: #00d9ff; color: #1a1a2e; }
+        .grade-Bm { background: #00aaff; color: #fff; }
+        .grade-C { background: #ffaa00; color: #1a1a2e; }
+        .grade-F { background: #ff4444; color: #fff; }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist li {
+            padding: 12px;
+            margin: 8px 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checklist li:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .checklist li.checked {
+            background: rgba(0,255,136,0.2);
+            border-left: 3px solid #00ff88;
+        }
+        
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .flow-diagram {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .flow-step {
+            display: inline-block;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, rgba(0,217,255,0.3), rgba(0,255,136,0.3));
+            border-radius: 10px;
+            margin: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .flow-step:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0,217,255,0.5);
+        }
+        
+        .flow-arrow {
+            color: #00d9ff;
+            font-size: 1.5em;
+            margin: 0 5px;
+        }
+        
+        .loop-arrow {
+            color: #00ff88;
+            font-size: 1.2em;
+            display: block;
+            margin: 10px 0;
+        }
+        
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1em;
+            margin: 10px 0;
+            resize: vertical;
+        }
+        
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: #00d9ff;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            border: none;
+            border-radius: 10px;
+            color: #1a1a2e;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,217,255,0.4);
+        }
+        
+        .progress-ring {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+        }
+        
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 10;
+        }
+        
+        .progress-ring .bg {
+            stroke: rgba(255,255,255,0.1);
+        }
+        
+        .progress-ring .progress {
+            stroke: url(#gradient);
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            transition: stroke-dashoffset 1s ease;
+        }
+        
+        .feedback-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 3px solid #00d9ff;
+        }
+        
+        .feedback-box.warning {
+            border-left-color: #ffaa00;
+        }
+        
+        .feedback-box.success {
+            border-left-color: #00ff88;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #fff;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .flow-step { padding: 10px 15px; font-size: 0.9em; }
+            .score { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 学习助手设计评估系统</h1>
+            <p>基于「与AI共创」实践作业评分标准 | 交互式自测工具</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showSection('scoring')">📊 自测评分</button>
+            <button class="tab-btn" onclick="showSection('design')">🛠️ 设计指南</button>
+            <button class="tab-btn" onclick="showSection('loop')">🔄 学习闭环</button>
+            <button class="tab-btn" onclick="showSection('feedback')">💬 反馈设计</button>
+            <button class="tab-btn" onclick="showSection('report')">📝 报告生成</button>
+        </div>
+        
+        <!-- 自测评分 -->
+        <div id="scoring" class="section active">
+            <h2 style="margin-bottom: 20px;">📊 自我评估</h2>
+            <p style="opacity: 0.8; margin-bottom: 20px;">根据你的学习助手设计，对照评分标准进行自评</p>
+            
+            <div class="score-card">
+                <h3>
+                    1️⃣ 学习问题建模
+                    <span class="score-badge">满分 20 分</span>
+                </h3>
+                <p style="opacity: 0.7; font-size: 0.9em; margin-bottom: 10px;">是否识别出真实学习瓶颈并形式化</p>
+                <ul class="checklist" id="checklist1">
+                    <li onclick="toggleCheck(this)">✅ 识别出具体的学习瓶颈类型</li>
+                    <li onclick="toggleCheck(this)">✅ 将问题形式化为AI可处理的格式</li>
+                    <li onclick="toggleCheck(this)">✅ 包含触发条件和输入输出定义</li>
+                </ul>
+                <div class="score-value" id="score1">0 / 20</div>
+                <input type="range" class="score-slider" min="0" max="20" value="0" oninput="updateScore(1, this.value)">
+            </div>
+            
+            <div class="score-card">
+                <h3>
+                    2️⃣ AI参与机制设计
+                    <span class="score-badge">满分 20 分</span>
+                </h3>
+                <p style="opacity: 0.7; font-size: 0.9em; margin-bottom: 10px;">AI角色、触发条件与交互逻辑</p>
+                <ul class="checklist" id="checklist2">
+                    <li onclick="toggleCheck(this)">✅ 定义了AI的具体角色（讲解者/提问者/纠错者/规划者）</li>
+                    <li onclick="toggleCheck(this)">✅ 明确了触发条件和交互逻辑</li>
+                    <li onclick="toggleCheck(this)">✅ 包含动态策略调整机制</li>
+                </ul>
+                <div class="score-value" id="score2">0 / 20</div>
+                <input type="range" class="score-slider" min="0" max="20" value="0" oninput="updateScore(2, this.value)">
+            </div>
+            
+            <div class="score-card">
+                <h3>
+                    3️⃣ 学习闭环完整性
+                    <span class="score-badge">满分 20 分</span>
+                </h3>
+                <p style="opacity: 0.7; font-size: 0.9em; margin-bottom: 10px;">输入→讲解→尝试→反馈→强化 的完整实现</p>
+                <ul class="checklist" id="checklist3">
+                    <li onclick="toggleCheck(this)">✅ 实现了完整的五环节闭环</li>
+                    <li onclick="toggleCheck(this)">✅ 每环节都有具体代码实现</li>
+                    <li onclick="toggleCheck(this)">✅ 包含再强化和迁移环节</li>
+                </ul>
+                <div class="score-value" id="score3">0 / 20</div>
+                <input type="range" class="score-slider" min="0" max="20" value="0" oninput="updateScore(3, this.value)">
+            </div>
+            
+            <div class="score-card">
+                <h3>
+                    4️⃣ 错误建模与反馈质量
+                    <span class="score-badge">满分 15 分</span>
+                </h3>
+                <p style="opacity: 0.7; font-size: 0.9em; margin-bottom: 10px;">错误类型识别与针对性反馈</p>
+                <ul class="checklist" id="checklist4">
+                    <li onclick="toggleCheck(this)">✅ 识别计算错/理解错/方法错</li>
+                    <li onclick="toggleCheck(this)">✅ 针对不同错误类型给出不同反馈</li>
+                    <li onclick="toggleCheck(this)">✅ 反馈优于统一答案解析</li>
+                </ul>
+                <div class="score-value" id="score4">0 / 15</div>
+                <input type="range" class="score-slider" min="0" max="15" value="0" oninput="updateScore(4, this.value)">
+            </div>
+            
+            <div class="score-card">
+                <h3>
+                    5️⃣ 可扩展性
+                    <span class="score-badge">满分 10 分</span>
+                </h3>
+                <p style="opacity: 0.7; font-size: 0.9em; margin-bottom: 10px;">从单知识点抽象出方法</p>
+                <ul class="checklist" id="checklist5">
+                    <li onclick="toggleCheck(this)">✅ 从具体知识点抽象出模板</li>
+                    <li onclick="toggleCheck(this)">✅ 可以扩展到同类内容</li>
+                </ul>
+                <div class="score-value" id="score5">0 / 10</div>
+                <input type="range" class="score-slider" min="0" max="10" value="0" oninput="updateScore(5, this.value)">
+            </div>
+            
+            <div class="score-card">
+                <h3>
+                    6️⃣ 实现质量
+                    <span class="score-badge">满分 10 分</span>
+                </h3>
+                <p style="opacity: 0.7; font-size: 0.9em; margin-bottom: 10px;">可运行、结构清晰、逻辑实现</p>
+                <ul class="checklist" id="checklist6">
+                    <li onclick="toggleCheck(this)">✅ 系统可运行</li>
+                    <li onclick="toggleCheck(this)">✅ 代码结构清晰</li>
+                    <li onclick="toggleCheck(this)">✅ 关键逻辑真实实现</li>
+                </ul>
+                <div class="score-value" id="score6">0 / 10</div>
+                <input type="range" class="score-slider" min="0" max="10" value="0" oninput="updateScore(6, this.value)">
+            </div>
+            
+            <div class="score-card">
+                <h3>
+                    7️⃣ 表达与反思
+                    <span class="score-badge">满分 5 分</span>
+                </h3>
+                <p style="opacity: 0.7; font-size: 0.9em; margin-bottom: 10px;">AI有效性分析与对比</p>
+                <ul class="checklist" id="checklist7">
+                    <li onclick="toggleCheck(this)">✅ 说明AI有效的地方</li>
+                    <li onclick="toggleCheck(this)">✅ 说明AI无效的地方</li>
+                    <li onclick="toggleCheck(this)">✅ 与传统学习方式对比</li>
+                </ul>
+                <div class="score-value" id="score7">0 / 5</div>
+                <input type="range" class="score-slider" min="0" max="5" value="0" oninput="updateScore(7, this.value)">
+            </div>
+            
+            <div class="total-score">
+                <h2>📈 总得分</h2>
+                <div class="score" id="totalScore">0</div>
+                <span class="grade" id="grade">-</span>
+                <p style="margin-top: 20px; opacity: 0.8;" id="gradeAdvice">请开始自评...</p>
+            </div>
+        </div>
+        
+        <!-- 设计指南 -->
+        <div id="design" class="section">
+            <h2 style="margin-bottom: 20px;">🛠️ 学习问题建模指南</h2>
+            
+            <div class="flow-diagram">
+                <div class="flow-step" onclick="showTip('observe')">🔍 观察学习行为</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" onclick="showTip('identify')">🎯 识别瓶颈类型</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" onclick="showTip('formalize')">📝 形式化定义</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" onclick="showTip('implement')">⚙️ 实现建模</div>
+            </div>
+            
+            <div class="feedback-box" id="tipBox">
+                <h4>💡 点击上方步骤查看提示</h4>
+                <p id="tipContent">选择一个步骤了解如何操作</p>
+            </div>
+            
+            <h3 style="margin: 20px 0;">📋 问题建模模板</h3>
+            <textarea id="problemTemplate" rows="15" placeholder="## 学习问题建模表
+
+### 1. 原始问题描述
+[描述学生在学习中遇到的具体问题]
+
+### 2. 问题类型分类
+- [ ] 概念混淆
+- [ ] 推理断层  
+- [ ] 不会迁移
+
+### 3. 形式化定义
+输入: ________
+触发条件: ________
+AI角色: ________
+反馈类型: ________"></textarea>
+            
+            <button class="submit-btn" onclick="saveTemplate()">💾 保存模板</button>
+        </div>
+        
+        <!-- 学习闭环 -->
+        <div id="loop" class="section">
+            <h2 style="margin-bottom: 20px;">🔄 标准学习闭环</h2>
+            
+            <div class="flow-diagram">
+                <div class="flow-step">📥 输入</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">📖 AI讲解</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">✍️ 用户尝试</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">💬 AI反馈</div>
+                <span class="loop-arrow">↺</span>
+                <p style="margin-top: 10px; opacity: 0.7;">错误时返回讲解环节</p>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">🚀 下一知识点</div>
+            </div>
+            
+            <h3 style="margin: 20px 0;">🤖 AI角色配置</h3>
+            
+            <div class="score-card">
+                <h3>📖 讲解者</h3>
+                <p>适用场景：用户提出概念性问题</p>
+                <p>触发关键词：什么是、如何理解、原理是什么</p>
+            </div>
+            
+            <div class="score-card">
+                <h3>❓ 提问者</h3>
+                <p>适用场景：用户理解停滞</p>
+                <p>触发条件：连续回答错误 / 长时间无响应</p>
+            </div>
+            
+            <div class="score-card">
+                <h3>✏️ 纠错者</h3>
+                <p>适用场景：检测到用户错误</p>
+                <p>触发条件：答案错误</p>
+            </div>
+            
+            <div class="score-card">
+                <h3>📋 规划者</h3>
+                <p>适用场景：用户迷茫无方向</p>
+                <p>触发关键词：不知道从哪里开始、下一步学什么</p>
+            </div>
+        </div>
+        
+        <!-- 反馈设计 -->
+        <div id="feedback" class="section">
+            <h2 style="margin-bottom: 20px;">💬 错误反馈设计</h2>
+            
+            <h3 style="margin: 15px 0;">🎯 错误类型分类</h3>
+            
+            <div class="score-card">
+                <h3>🧮 计算错</h3>
+                <div class="feedback-box warning">
+                    <strong>特征：</strong>思路正确，但执行出错
+                    <br><strong>反馈策略：</strong>指出计算错误位置，提供计算技巧提醒
+                </div>
+                <div class="feedback-box success">
+                    <strong>示例：</strong>
+                    <br>"你的思路完全正确！但注意：5×8=40，不是32。再检查一下乘法运算。"
+                </div>
+            </div>
+            
+            <div class="score-card">
+                <h3>🧠 理解错</h3>
+                <div class="feedback-box warning">
+                    <strong>特征：</strong>概念混淆或原理误用
+                    <br><strong>反馈策略：</strong>澄清概念，从另一个角度解释
+                </div>
+                <div class="feedback-box success">
+                    <strong>示例：</strong>
+                    <br>"这个错误说明你对'哈希冲突'的理解有误。哈希冲突是指不同的键经过哈希函数后得到了相同的索引位置，而不是说哈希表坏了。"
+                </div>
+            </div>
+            
+            <div class="score-card">
+                <h3>🔧 方法错</h3>
+                <div class="feedback-box warning">
+                    <strong>特征：</strong>整体思路或方法选择错误
+                    <br><strong>反馈策略：</strong>示范正确方法，解释为什么这个方法不对
+                </div>
+                <div class="feedback-box success">
+                    <strong>示例：</strong>
+                    <br>"这道题用暴力枚举会导致超时。让我们分析一下数据规模...正确的方法是使用二分查找。"
+                </div>
+            </div>
+            
+            <h3 style="margin: 20px 0;">✍️ 尝试自己设计反馈</h3>
+            <input type="text" id="errorType" placeholder="错误类型：计算错/理解错/方法错">
+            <textarea id="customFeedback" rows="5" placeholder="设计你的针对性反馈..."></textarea>
+            <button class="submit-btn" onclick="saveFeedback()">💾 保存反馈设计</button>
+        </div>
+        
+        <!-- 报告生成 -->
+        <div id="report" class="section">
+            <h2 style="margin-bottom: 20px;">📝 设计报告生成</h2>
+            
+            <input type="text" id="projectName" placeholder="项目名称" style="margin-bottom: 15px;">
+            
+            <h3 style="margin: 15px 0;">📋 问题建模</h3>
+            <textarea id="reportProblem" rows="4" placeholder="描述你识别到的学习问题..."></textarea>
+            
+            <h3 style="margin: 15px 0;">🤖 AI角色设计</h3>
+            <textarea id="reportRole" rows="4" placeholder="描述你的AI角色配置和触发机制..."></textarea>
+            
+            <h3 style="margin: 15px 0;">🔄 闭环设计</h3>
+            <textarea id="reportLoop" rows="4" placeholder="描述你的学习闭环设计..."></textarea>
+            
+            <h3 style="margin: 15px 0;">💡 AI有效/无效分析</h3>
+            <textarea id="reportReflection" rows="4" placeholder="描述AI在哪些地方有效/无效..."></textarea>
+            
+            <button class="submit-btn" onclick="generateReport()">📄 生成报告</button>
+            
+            <div id="reportOutput" style="display: none; margin-top: 20px; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px;">
+                <pre id="reportContent" style="white-space: pre-wrap; font-family: inherit;"></pre>
+            </div>
+        </div>
+        
+        <footer>
+            <p>🎯 学习助手设计评估系统 | 基于「与AI共创」实践作业评分标准</p>
+        </footer>
+    </div>
+    
+    <script>
+        let scores = [0, 0, 0, 0, 0, 0, 0];
+        const maxScores = [20, 20, 20, 15, 10, 10, 5];
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function updateScore(index, value) {
+            scores[index - 1] = parseInt(value);
+            document.getElementById('score' + index).textContent = value + ' / ' + maxScores[index - 1];
+            updateTotalScore();
+        }
+        
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+        }
+        
+        function updateTotalScore() {
+            const total = scores.reduce((a, b) => a + b, 0);
+            document.getElementById('totalScore').textContent = total;
+            
+            const gradeEl = document.getElementById('grade');
+            const adviceEl = document.getElementById('gradeAdvice');
+            
+            let grade, advice;
+            if (total >= 90) {
+                grade = 'A';
+                gradeEl.className = 'grade grade-A';
+                advice = '🎉 优秀！深入理解、完整闭环、动态策略';
+            } else if (total >= 80) {
+                grade = 'B+';
+                gradeEl.className = 'grade grade-Bp';
+                advice = '👍 良好！较清晰定义、基本闭环';
+            } else if (total >= 70) {
+                grade = 'B-';
+                gradeEl.className = 'grade grade-Bm';
+                advice = '👌 中等！基本功能、AI偏工具化';
+            } else if (total >= 60) {
+                grade = 'C';
+                gradeEl.className = 'grade grade-C';
+                advice = '⚠️ 及格！结构松散、流程不完整';
+            } else {
+                grade = 'F';
+                gradeEl.className = 'grade grade-F';
+                advice = '❌ 需要改进！仅简单调用AI';
+            }
+            
+            gradeEl.textContent = grade;
+            adviceEl.textContent = advice;
+        }
+        
+        const tips = {
+            observe: '观察学生在学习数据结构时的具体行为：\n• 哪些概念容易混淆？\n• 在哪里会卡住？\n• 什么类型的题目错误最多？',
+            identify: '识别瓶颈类型：\n• 概念混淆：术语记混、原理理解偏差\n• 推理断层：跳步、因果关系不清\n• 不会迁移：换个形式就不认识',
+            formalize: '形式化定义：\n输入：用户提出的问题\n触发条件：什么情况下触发\nAI角色：讲解者/提问者/纠错者/规划者\n反馈类型：针对性反馈策略',
+            implement: '实现建模：\n1. 定义状态：用户状态（理解度、错误类型）\n2. 设计规则：根据状态决定AI行为\n3. 编写Prompt：让AI按照设计的角色行动'
+        };
+        
+        function showTip(key) {
+            document.getElementById('tipContent').textContent = tips[key];
+            document.getElementById('tipBox').className = 'feedback-box success';
+        }
+        
+        function saveTemplate() {
+            const content = document.getElementById('problemTemplate').value;
+            localStorage.setItem('problemTemplate', content);
+            alert('✅ 模板已保存！');
+        }
+        
+        function saveFeedback() {
+            const errorType = document.getElementById('errorType').value;
+            const feedback = document.getElementById('customFeedback').value;
+            localStorage.setItem('feedback_' + errorType, feedback);
+            alert('✅ 反馈设计已保存！');
+        }
+        
+        function generateReport() {
+            const projectName = document.getElementById('projectName').value;
+            const problem = document.getElementById('reportProblem').value;
+            const role = document.getElementById('reportRole').value;
+            const loop = document.getElementById('reportLoop').value;
+            const reflection = document.getElementById('reportReflection').value;
+            
+            const total = scores.reduce((a, b) => a + b, 0);
+            
+            const report = `# 🎯 ${projectName || '学习助手'} 设计报告
+
+## 📊 自评得分：${total}/100
+
+| 维度 | 得分 | 满分 |
+|------|:----:|:----:|
+| 学习问题建模 | ${scores[0]} | 20 |
+| AI参与机制设计 | ${scores[1]} | 20 |
+| 学习闭环完整性 | ${scores[2]} | 20 |
+| 错误建模与反馈质量 | ${scores[3]} | 15 |
+| 可扩展性 | ${scores[4]} | 10 |
+| 实现质量 | ${scores[5]} | 10 |
+| 表达与反思 | ${scores[6]} | 5 |
+
+## 📋 问题建模
+${problem || '（未填写）'}
+
+## 🤖 AI角色设计
+${role || '（未填写）'}
+
+## 🔄 闭环设计
+${loop || '（未填写）'}
+
+## 💡 AI有效/无效分析
+${reflection || '（未填写）'}
+
+---
+*由学习助手设计评估系统生成*
+`;
+            
+            document.getElementById('reportContent').textContent = report;
+            document.getElementById('reportOutput').style.display = 'block';
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 加载保存的模板
+            const saved = localStorage.getItem('problemTemplate');
+            if (saved) {
+                document.getElementById('problemTemplate').value = saved;
+            }
+        });
+    </script>
+</body>
+</html>

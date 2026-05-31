@@ -1,142 +1,179 @@
-# 📚 数据结构与算法可视化学习库
+# 📚 数据结构与算法学习资料库
 
-> 精心整理的数据结构与算法学习资料，通过多种可视化形式帮助你掌握核心概念
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ljk10255101618/cd-workspace-projects/pulls)
+> 一个综合性的数据结构可视化学习项目，包含知识笔记、思维导图、交互式评估系统
 
 ---
 
-## 🎯 快速导航
+## 🎯 项目特色
 
-| 📊 思维导图 | 🖥️ 交互式网页 | 📖 知识笔记 | 🛤️ 学习路线 |
-|:--------:|:--------:|:--------:|:--------:|
-| [知识全景图](./docs/mindmap.md) | [可视化学习平台](./docs/interactive/index.html) | [按板块学习](./docs/notes/) | [学习路线图](./docs/roadmap.md) |
+| 特色 | 说明 |
+|------|------|
+| 🧠 **思维导图** | Mermaid 格式知识体系图，一目了然 |
+| 📖 **详细笔记** | 每个知识点都有深度讲解和代码示例 |
+| 🌐 **交互网页** | 可视化数据结构演示，即学即用 |
+| 📊 **评估系统** | 学习助手设计评分自测工具 |
+| 🛤️ **学习路线** | 从入门到精通的系统学习计划 |
 
 ---
 
-## 📂 知识体系总览
+## 📂 内容目录
 
 ```
-📚 数据结构与算法
+docs/
+├── README.md                 # 📚 主入口（当前文件）
+├── mindmap.md               # 🧠 知识思维导图
+├── roadmap.md              # 🛤️ 学习路线图
+├── scoring-guide.md         # 📊 评分标准指南
+├── template.md             # 💻 实践项目模板
 │
-├── 1️⃣ 线性结构
-│   ├── 📌 数组 (Array) - 连续内存，快速访问
-│   ├── 🔗 链表 (Linked List) - 动态大小，插入高效
-│   ├── 📚 栈 (Stack) - LIFO，后进先出
-│   └── 🚶 队列 (Queue) - FIFO，先进先出
+├── notes/                   # 📖 知识笔记
+│   ├── 01-array.md         # 数组
+│   ├── 02-linkedlist.md    # 链表
+│   ├── 03-stack-queue.md   # 栈与队列
+│   ├── 04-tree.md          # 树
+│   ├── 05-hash.md          # 哈希表
+│   └── 06-graph.md         # 图
 │
-├── 2️⃣ 非线性结构
-│   ├── 🌲 树 (Tree)
-│   │   ├── 🌳 二叉树 - 每个节点最多两个子节点
-│   │   ├── 🔍 二叉搜索树 (BST) - 左小右大
-│   │   ├── ⚖️ 平衡二叉树 (AVL) - 自动平衡
-│   │   └── 🔴 红黑树 - 近似平衡，性能稳定
-│   │
-│   └── 🔗 图 (Graph)
-│       ├── 有向图 & 无向图
-│       ├── 加权图
-│       └── DFS & BFS 遍历
-│
-├── 3️⃣ 哈希结构
-│   ├── #️⃣ 哈希表 (Hash Table) - O(1) 查找
-│   ├── 🔄 哈希冲突处理
-│   │   ├── 链地址法
-│   │   └── 开放寻址法
-│   └── 🎯 哈希函数设计
-│
-└── 4️⃣ 高级结构
-    ├── 🏔️ 堆 (Heap) - 优先级队列
-    │   ├── 最大堆
-    │   └── 最小堆
-    │
-    ├── 🤝 并查集 (Union-Find) - 集合合并与查询
-    │
-    └── 📖 字典树 (Trie) - 字符串检索
+└── interactive/            # 🌐 交互式网页
+    ├── index.html          # 数据结构可视化
+    └── evaluator.html       # 学习助手评估系统
 ```
 
 ---
 
-## 🚀 开始学习
+## 🚀 快速开始
 
-### 🐣 初学者路线
+### 方式一：在线预览
+访问 GitHub Pages：**https://ljk10255101618.github.io/cd-workspace-projects/**
+
+### 方式二：本地使用
+
+```bash
+# 克隆项目
+git clone https://github.com/ljk10255101618/cd-workspace-projects.git
+
+# 使用 Obsidian 打开 docs 目录
+# 支持双向链接、Mermaid 图表、标签筛选
 ```
-数组 → 链表 → 栈 → 队列 → 哈希表 → 二叉树 → 图
+
+---
+
+## 🎮 交互功能
+
+### 1. 数据结构可视化 (`interactive/index.html`)
+
+打开网页，你可以：
+
+- 📍 **点击节点**：查看对应数据结构的详细介绍
+- 🔄 **展开/收起**：控制知识树的显示
+- 📊 **可视化演示**：数组、链表、栈、队列、二叉树
+- 💻 **代码示例**：Python/Java/C++ 多语言代码
+
+### 2. 学习助手评估系统 (`interactive/evaluator.html`)
+
+基于「与AI共创-实践大作业评分标准」设计：
+
+- 📊 **自测评分**：7个维度自评打分
+- 🛠️ **设计指南**：学习问题建模模板
+- 🔄 **学习闭环**：标准讲解→尝试→反馈→强化流程
+- 💬 **反馈设计**：计算错/理解错/方法错 三种反馈策略
+- 📝 **报告生成**：一键生成设计报告
+
+---
+
+## 📚 学习路线
+
+### 入门阶段（1-2周）
 ```
+📗 数组 → 链表 → 栈 → 队列
+```
+- 理解基本概念
+- 掌握 CRUD 操作
+- 能实现简单算法
 
-### ⚡ 推荐学习顺序
+### 进阶阶段（3-4周）
+```
+📘 哈希表 → 树 → 二叉树 → BST
+```
+- 理解高级结构
+- 掌握搜索算法
+- 能分析复杂度
 
-| 阶段 | 内容 | 难度 | 建议时间 |
-|:---:|------|:----:|:-------:|
-| 1 | 数组、链表 | ⭐ | 3天 |
-| 2 | 栈、队列 | ⭐⭐ | 3天 |
-| 3 | 哈希表 | ⭐⭐ | 2天 |
-| 4 | 二叉树 | ⭐⭐⭐ | 5天 |
-| 5 | 图 | ⭐⭐⭐⭐ | 5天 |
-| 6 | 高级结构 | ⭐⭐⭐⭐⭐ | 7天 |
+### 高阶阶段（5-8周）
+```
+📙 AVL/红黑树 → 堆 → 图 → 高级算法
+```
+- 理解平衡思想
+- 掌握图论算法
+- 能解决实际问题
 
----
-
-## 🛠️ 使用指南
-
-### 📱 在 Obsidian 中使用
-1. 克隆本仓库到本地
-2. 用 Obsidian 打开 `docs/notes/` 目录
-3. 安装 "Excalidraw" 插件查看手绘图表
-4. 安装 "Mermaid" 插件查看流程图
-
-### 🌐 查看交互式网页
-1. 直接打开 `docs/interactive/index.html`
-2. 或部署到 GitHub Pages
-
-### 📊 查看思维导图
-1. 打开 `docs/mindmap.md`
-2. 复制代码到 [Mermaid Live Editor](https://mermaid.live)
-3. 或在 VS Code 中安装 Mermaid 插件预览
+详见：[学习路线图](docs/roadmap.md)
 
 ---
 
-## 📈 算法复杂度速查表
+## 🎯 评分标准
 
-| 数据结构 | 查找 | 插入 | 删除 | 备注 |
-|---------|:----:|:----:|:----:|------|
-| 数组 | O(1) | O(n) | O(n) | 头部插入 O(n) |
-| 链表 | O(n) | O(1) | O(n) | 已定位时 O(1) |
-| 栈 | O(n) | O(1) | O(1) | 栈顶操作 |
-| 队列 | O(n) | O(1) | O(1) | 队首/队尾 |
-| 哈希表 | O(1) | O(1) | O(1) | 平均，最坏 O(n) |
-| BST | O(log n) | O(log n) | O(log n) | 平均，最坏 O(n) |
-| AVL | O(log n) | O(log n) | O(log n) | 严格平衡 |
-| 堆 | O(n) | O(log n) | O(log n) | 查找最值 O(1) |
+本项目参考「与AI共创-实践大作业评分标准」设计，包含以下维度：
+
+| 维度 | 分值 | 核心考察点 |
+|------|:----:|------------|
+| 学习问题建模 | 20分 | 识别真实学习瓶颈并形式化 |
+| AI参与机制设计 | 20分 | AI角色、触发条件、交互逻辑 |
+| 学习闭环完整性 | 20分 | 完整链路实现 |
+| 错误建模与反馈质量 | 15分 | 错误类型识别与针对性反馈 |
+| 可扩展性 | 10分 | 从单知识点抽象方法 |
+| 实现质量 | 10分 | 可运行、结构清晰 |
+| 表达与反思 | 5分 | AI有效性分析 |
+
+详见：[评分标准指南](docs/scoring-guide.md)
 
 ---
 
-## 🤝 贡献指南
+## 💻 实践模板
 
-欢迎提交 Issue 和 Pull Request！
+想要动手实现一个学习助手？参考 [实践项目模板](docs/template.md)
+
+包含完整代码实现：
+- 状态定义模块
+- 错误分类器
+- 反馈生成器
+- 学习闭环实现
+
+---
+
+## 🛠️ 工具推荐
+
+### 笔记软件
+- **Obsidian** - 支持双向链接和 Mermaid
+- **Notion** - 团队协作
+- **Logseq** - 大纲笔记
+
+### 可视化工具
+- [mermaid.live](https://mermaid.live) - 在线 Mermaid 编辑器
+- [Visualgo](https://visualgo.net) - 算法可视化
+- [Data Structure Visualizations](https://www.cs.usfca.edu/~galles/visualization/) - 数据结构动画
+
+### 代码练习
+- [LeetCode](https://leetcode.cn) - 算法题库
+- [Python Tutor](https://pythontutor.com) - 代码执行可视化
+
+---
+
+## 📝 贡献指南
+
+欢迎贡献内容！
 
 1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 创建 Pull Request
+2. 添加或修改知识笔记
+3. 完善交互功能
+4. 提交 Pull Request
 
 ---
 
 ## 📜 许可证
 
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
+MIT License
 
 ---
 
-## 🙏 致谢
-
-- 学习助手 Agent 基于 [Coze Coding](https://www.coze.cn) 构建
-- 可视化图表使用 [Mermaid](https://mermaid.js.org/) 绘制
-- 学习路线参考 LeetCode、Algorithm Visualizer
-
----
-
-<p align="center">
-  <strong>💡 学习愉快！如果对你有帮助，请给个 ⭐</strong>
-</p>
+*🌟 如果这个项目对你有帮助，请给个 Star！*
